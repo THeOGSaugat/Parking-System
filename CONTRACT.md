@@ -34,3 +34,11 @@ PUT    /api/alerts/:id/resolve
 ## Security Notes (prototype only)
 - Passwords stored as plain text (TODO: bcrypt in production)
 - No JWT — simple userId stored in localStorage on frontend
+
+## Response Codes
+200 OK
+400 Bad Request (missing fields)
+401 Unauthorized (wrong password)
+404 Not Found (resource missing)
+409 Conflict (booking overlap, duplicate RFID)
+500 Internal Server Error (unexpected failure — fallback only)```````````````
