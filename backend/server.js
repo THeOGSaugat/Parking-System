@@ -25,19 +25,21 @@ app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
 
-// Auto-expire bookings whose end_time has passed
+// Auto-expire bookings whose end_time has passed (local time, ISO-with-T format)
 setInterval(() => {
   try {
     const expired = db.prepare(`
       SELECT id, slot_id FROM bookings
-      WHERE status = 'confirmed' AND end_time < datetime('now')
+      WHERE status = 'confirmed'
+        AND end_time < strftime('%Y-%m-%dT%H:%M:%S', 'now', 'localtime')
     `).all();
     for (const b of expired) {
       db.prepare("UPDATE bookings SET status = 'expired' WHERE id = ?").run(b.id);
       const stillBooked = db.prepare(`
         SELECT id FROM bookings
         WHERE slot_id = ? AND status = 'confirmed'
-          AND start_time <= datetime('now') AND end_time >= datetime('now')
+          AND start_time <= strftime('%Y-%m-%dT%H:%M:%S', 'now', 'localtime')
+          AND end_time > strftime('%Y-%m-%dT%H:%M:%S', 'now', 'localtime')
       `).get(b.slot_id);
       if (!stillBooked) {
         db.prepare("UPDATE slots SET status = 'available' WHERE id = ? AND status = 'reserved'").run(b.slot_id);

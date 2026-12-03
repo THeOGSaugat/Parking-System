@@ -28,9 +28,6 @@ GET    /api/logs
 GET    /api/alerts
 PUT    /api/alerts/:id/resolve
 
-## Response Codes
-200 OK, 400 Bad Request, 401 Unauthorized, 404 Not Found, 409 Conflict
-
 ## Security Notes (prototype only)
 - Passwords stored as plain text (TODO: bcrypt in production)
 - No JWT — simple userId stored in localStorage on frontend
@@ -42,3 +39,9 @@ PUT    /api/alerts/:id/resolve
 404 Not Found (resource missing)
 409 Conflict (booking overlap, duplicate RFID)
 500 Internal Server Error (unexpected failure — fallback only)```````````````
+
+## Time Format Rules (LOCAL TIME — prototype only)
+- All timestamps are stored in server local time (Asia/Kathmandu) in format YYYY-MM-DDTHH:MM:SS
+- No timezone marker (no Z, no offset)
+- Frontend MUST send times in this exact format
+- Production would use UTC — this is a known limitation for the prototype
