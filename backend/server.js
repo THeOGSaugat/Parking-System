@@ -6,6 +6,10 @@ const authRoutes = require('./routes/auth');
 const vehicleRoutes = require('./routes/vehicles');
 const slotRoutes = require('./routes/slots');
 const bookingRoutes = require('./routes/bookings');
+const rfidRoutes = require('./routes/rfid');
+const slotStatusRoutes = require('./routes/slot_status');
+const logsRoutes = require('./routes/logs');
+const alertsRoutes = require('./routes/alerts');
 
 const app = express();
 const PORT = 3000;
@@ -16,6 +20,10 @@ app.use('/api/auth', authRoutes);
 app.use('/api/vehicles', vehicleRoutes);
 app.use('/api/slots', slotRoutes);
 app.use('/api/bookings', bookingRoutes);
+app.use('/api/rfid', rfidRoutes);
+app.use('/api/slot', slotStatusRoutes);
+app.use('/api/logs', logsRoutes);
+app.use('/api/alerts', alertsRoutes);
 
 app.get('/', (req, res) => {
   res.json({ status: 'ok', message: 'Parking System API is running' });
